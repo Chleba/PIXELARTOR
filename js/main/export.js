@@ -23,11 +23,12 @@ class ExportZip {
 		this.savePath = path;
 		this.imgNum = 0;
 		var tmpDir = new Date().getTime();
+		var dataDir = require('electron').app.getPath('userData') + '/data';
 
 		// -- create data dir if not exist
-		if (!fs.existsSync('./data/')){ fs.mkdirSync('./data/'); }
+		if (!fs.existsSync(dataDir)){ fs.mkdirSync(dataDir); }
 
-		this.dirPath = './data/' + tmpDir
+		this.dirPath = dataDir + '/' + tmpDir
 		if (!fs.existsSync(this.dirPath)){ fs.mkdirSync(this.dirPath); }
 		for(var i=0;i<imgs.length;i++){
 			var imgName = 'sprite'+i+'.png';
